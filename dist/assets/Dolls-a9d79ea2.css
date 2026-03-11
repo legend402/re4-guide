@@ -1,0 +1,1 @@
+input[type=checkbox]:checked+div svg[data-v-da200c4b]{animation:checkPop-da200c4b .3s ease-out}@keyframes checkPop-da200c4b{0%{transform:scale(0)}50%{transform:scale(1.2)}to{transform:scale(1)}}
