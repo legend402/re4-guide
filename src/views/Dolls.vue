@@ -94,7 +94,7 @@
           <!-- Description -->
           <div class="mb-3 p-3 rounded-lg bg-bg-primary/50 border border-white/5">
             <p class="text-text-secondary text-sm leading-relaxed">
-              {{ castellan.description }}
+              {{ castellan.descriptionCn || castellan.description }}
             </p>
           </div>
 
@@ -102,7 +102,7 @@
           <div class="flex items-start gap-2">
             <Lightbulb class="w-4 h-4 text-accent-gold flex-shrink-0 mt-0.5" />
             <p class="text-text-muted text-sm leading-relaxed">
-              {{ castellan.hint }}
+              {{ castellan.hintCn || castellan.hint }}
             </p>
           </div>
         </div>

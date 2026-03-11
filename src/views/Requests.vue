@@ -1,225 +1,217 @@
 <template>
-  <div class="min-h-screen bg-bg-primary text-text-primary">
-    <!-- Header -->
-    <div class="bg-bg-secondary border-b border-gold-700/30">
-      <div class="max-w-7xl mx-auto px-4 py-6">
-        <h1 class="text-4xl md:text-5xl font-display text-gold-400 mb-2">商人的请求</h1>
-        <p class="text-text-secondary text-lg">生化危机4重制版 - 19个可选任务</p>
+  <div class="min-h-screen bg-bg-primary text-text-primary pb-20">
+    <!-- Hero Section -->
+    <div class="relative overflow-hidden py-16">
+      <div class="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-yellow-500/5" />
+      <div class="relative max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-5xl md:text-6xl font-display text-gradient-gold mb-4 animate-fade-in-up">
+          商人的请求
+        </h1>
+        <p class="text-xl text-text-secondary animate-fade-in-up stagger-1">
+          <span class="text-accent-gold font-bold">{{ totalRequests }}</span> 个支线任务，
+          <span class="text-accent-green font-bold">{{ totalSpinels }}</span> 尖晶石奖励
+        </p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="sticky top-16 z-40 bg-bg-primary/95 backdrop-blur-md border-b border-accent-gold/10 py-4">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-wrap gap-2 justify-center mb-4">
+          <button
+            v-for="category in requestCategories"
+            :key="category.id"
+            @click="selectedCategory = category.id"
+            :class="[
+              'px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300',
+              selectedCategory === category.id
+                ? `bg-gradient-to-r ${getCategoryGradient(category.id)} text-white shadow-lg`
+                : 'glass-card text-text-secondary hover:text-white'
+            ]"
+          >
+            {{ category.name }}
+          </button>
+        </div>
+        
+        <div class="text-center text-sm text-text-muted">
+          显示 <span class="text-accent-gold font-bold">{{ filteredRequests.length }}</span> 个任务
+        </div>
       </div>
     </div>
 
     <!-- Main Content -->
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <!-- Filters -->
-      <div class="bg-bg-secondary rounded-lg p-6 mb-8 border border-gold-700/20">
-        <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-          <!-- Category Filter -->
-          <div class="flex-1 w-full md:w-auto">
-            <label class="block text-gold-400 font-display mb-2 text-sm">类别筛选</label>
-            <div class="flex gap-2 flex-wrap">
-              <button
-                v-for="category in requestCategories"
-                :key="category.id"
-                @click="selectedCategory = category.id"
-                :class="[
-                  'px-4 py-2 rounded font-body transition-all duration-200 border',
-                  selectedCategory === category.id
-                    ? 'bg-gold-900/30 border-gold-500 text-gold-400'
-                    : 'bg-transparent border-gold-700/30 text-text-secondary hover:border-gold-500/50'
-                ]"
-              >
-                {{ category.name }}
-              </button>
-            </div>
-          </div>
-
-          <!-- Reset Button -->
-          <div class="w-full md:w-auto mt-4 md:mt-0">
-            <button
-              @click="resetFilters"
-              class="px-6 py-2 rounded font-body transition-all duration-200 border border-gold-700/30 text-text-secondary hover:border-gold-500 hover:text-gold-400 bg-transparent"
-            >
-              重置筛选
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Summary Stats -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div class="glass-card rounded-xl p-4 border border-accent-gold/20 animate-fade-in-up">
-          <p class="text-text-secondary text-sm font-display">总任务数</p>
-          <p class="text-2xl font-display text-gradient-gold">{{ totalRequests }}</p>
-        </div>
-        <div class="glass-card rounded-xl p-4 border border-accent-green/20 animate-fade-in-up stagger-2">
-          <p class="text-text-secondary text-sm font-display">奖励尖晶石</p>
-          <p class="text-2xl font-display text-accent-green">{{ totalSpinels }} Spinel</p>
-        </div>
-        <div class="glass-card rounded-xl p-4 border border-accent-gold/20 animate-fade-in-up stagger-3">
-          <p class="text-text-secondary text-sm font-display">显示数量</p>
-          <p class="text-2xl font-display text-accent-gold">{{ filteredRequests.length }}</p>
-        </div>
-      </div>
-
       <!-- Request Chapters -->
       <div class="space-y-8">
         <div
           v-for="(chapter, idx) in sortedChapters"
           :key="chapter.number"
-          class="glass-card rounded-xl border border-accent-gold/20 overflow-hidden animate-fade-in-up stagger-1"
+          class="glass-card rounded-2xl border border-accent-gold/20 overflow-hidden animate-fade-in-up"
           :style="{ animationDelay: `${idx * 0.1}s` }"
         >
           <!-- Chapter Header -->
-          <div class="p-6 border-b border-accent-gold/10 bg-gradient-to-r from-accent-gold/5 to-transparent">
+          <div class="p-6 border-b border-white/5 bg-gradient-to-r from-accent-gold/10 via-bg-secondary to-bg-primary">
             <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-2xl font-display text-gradient-gold">
-                  第 {{ chapter.number }} 章 {{ chapter.title }}
-                </h2>
-                <p class="text-text-secondary text-sm mt-1">{{ chapter.subtitle }}</p>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-accent-gold/20 flex items-center justify-center border border-accent-gold/30">
+                  <span class="text-2xl font-display text-accent-gold">{{ chapter.number }}</span>
+                </div>
+                <div>
+                  <h2 class="text-2xl font-display text-text-primary">
+                    第 {{ chapter.number }} 章
+                  </h2>
+                  <p class="text-text-secondary text-sm">{{ chapter.subtitle }}</p>
+                </div>
               </div>
-              <div class="flex items-center gap-4 text-sm text-text-muted">
-                <span class="flex items-center gap-1">
-                  <span class="w-2 h-2 rounded-full bg-accent-gold animate-pulse"></span>
+              <div class="flex items-center gap-4 text-sm">
+                <span class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-bg-primary/50 text-text-secondary">
+                  <ScrollText class="w-4 h-4 text-accent-gold" />
                   {{ chapter.requests.length }} 个任务
                 </span>
-                <span class="text-accent-green font-display">{{ chapter.totalSpinels }} Spinel</span>
+                <span class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent-green/20 text-accent-green font-display">
+                  <Gem class="w-4 h-4" />
+                  {{ chapter.totalSpinels }} Spinel
+                </span>
               </div>
             </div>
           </div>
 
           <!-- Request Cards Grid -->
           <div class="p-6">
-            <div
-              v-for="request in chapter.requests"
-              :key="request.id"
-              class="glass-strong rounded-lg border border-accent-gold/15 mb-4 overflow-hidden hover:border-accent-gold/50 transition-all duration-300"
-            >
-              <!-- Request Header -->
-              <div class="p-5">
-                <div class="flex items-start justify-between mb-3">
-                  <div class="flex-1">
-                    <h3 class="text-xl font-display text-gradient-gold">{{ request.name }}</h3>
-                    <p class="text-text-secondary text-sm mt-1">{{ request.nameCn }}</p>
-                  </div>
-                  <span
-                    :class="[
-                      'px-3 py-1 rounded text-sm font-body whitespace-nowrap',
-                      getCategoryColor(request.id)
-                    ]"
-                  >
-                    {{ getCategoryName(request.id) }}
-                  </span>
-                </div>
-
-                <!-- Location -->
-                <div class="flex items-center gap-2 text-sm text-text-secondary mb-2">
-                  <span class="text-accent-gold">📍</span>
-                  <span>{{ request.location }}</span>
-                  <span class="text-text-muted">|</span>
-                  <span>{{ request.locationCn }}</span>
-                </div>
-
-                <!-- Objective -->
-                <div class="mb-3">
-                  <h4 class="text-accent-gold text-sm font-display mb-1">目标</h4>
-                  <p class="text-text-secondary text-sm">{{ request.objective }}</p>
-                  <p class="text-text-secondary text-sm mt-1">{{ request.objectiveCn }}</p>
-                </div>
-
-                <!-- Reward -->
-                <div class="flex items-center gap-2 mb-3">
-                  <span class="text-accent-gold">✨</span>
-                  <span class="text-accent-gold font-display">{{ request.reward }}</span>
-                  <span class="text-text-secondary text-sm">{{ request.rewardCn }}</span>
-                </div>
-
-                <!-- Expand Button -->
-                <button
-                  @click="toggleDetails(request.id)"
-                  :class="[
-                    'w-full py-3 rounded-lg font-body transition-all duration-200 border flex items-center justify-center gap-2',
-                    expandedRequests.includes(request.id)
-                      ? 'bg-accent-gold/10 border-accent-gold/50 text-accent-gold'
-                      : 'bg-transparent border-accent-gold/20 text-text-secondary hover:border-accent-gold/50 hover:text-accent-gold'
-                  ]"
-                >
-                  <span>{{ expandedRequests.includes(request.id) ? '隐藏详情' : '查看详情' }}</span>
-                  <svg
-                    :class="[
-                      'w-5 h-5 transition-transform duration-200',
-                      expandedRequests.includes(request.id) ? 'rotate-180' : ''
-                    ]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
-              </div>
-
-              <!-- Expanded Details -->
-              <transition
-                enter-active-class="transition-all duration-200 ease-out"
-                enter-from-class="max-h-0 opacity-0"
-                enter-to-class="max-h-96 opacity-100"
-                leave-active-class="transition-all duration-200 ease-in"
-                leave-from-class="max-h-96 opacity-100"
-                leave-to-class="max-h-0 opacity-0"
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div
+                v-for="request in chapter.requests"
+                :key="request.id"
+                class="group glass-card rounded-xl border border-white/5 overflow-hidden hover:border-accent-gold/30 transition-all duration-300 hover:shadow-lg hover:shadow-accent-gold/10"
               >
-                <div
-                  v-if="expandedRequests.includes(request.id)"
-                  class="p-5 pt-0 border-t border-accent-gold/20"
+                <!-- Request Header -->
+                <div class="p-5">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1 min-w-0">
+                      <h3 class="text-lg font-display text-text-primary group-hover:text-accent-gold transition-colors truncate">
+                        {{ request.name }}
+                      </h3>
+                      <p class="text-text-secondary text-sm mt-0.5">{{ request.nameCn }}</p>
+                    </div>
+                    <span
+                      :class="[
+                        'px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap ml-3',
+                        getCategoryBadgeStyle(request.id)
+                      ]"
+                    >
+                      {{ getCategoryName(request.id) }}
+                    </span>
+                  </div>
+
+                  <!-- Location -->
+                  <div class="flex items-center gap-2 text-sm text-text-secondary mb-3">
+                    <MapPin class="w-4 h-4 text-accent-green" />
+                    <span>{{ request.location }}</span>
+                    <span class="text-text-muted">|</span>
+                    <span class="text-text-muted">{{ request.locationCn }}</span>
+                  </div>
+
+                  <!-- Objective -->
+                  <div class="mb-3">
+                    <h4 class="text-accent-gold text-xs font-display mb-1 uppercase tracking-wider">目标</h4>
+                    <p class="text-text-secondary text-sm">{{ request.objective }}</p>
+                    <p class="text-text-muted text-sm mt-0.5">{{ request.objectiveCn }}</p>
+                  </div>
+
+                  <!-- Reward -->
+                  <div class="flex items-center gap-2 mb-4 p-2 bg-accent-gold/5 rounded-lg border border-accent-gold/20">
+                    <Gem class="w-4 h-4 text-accent-gold" />
+                    <span class="text-accent-gold font-display font-bold">{{ request.reward }}</span>
+                    <span class="text-text-secondary text-sm">{{ request.rewardCn }}</span>
+                  </div>
+
+                  <!-- Expand Button -->
+                  <button
+                    @click="toggleDetails(request.id)"
+                    :class="[
+                      'w-full py-2.5 rounded-xl font-body transition-all duration-200 border flex items-center justify-center gap-2 text-sm',
+                      expandedRequests.includes(request.id)
+                        ? 'bg-accent-gold/10 border-accent-gold/50 text-accent-gold'
+                        : 'bg-transparent border-white/10 text-text-secondary hover:border-accent-gold/30 hover:text-accent-gold'
+                    ]"
+                  >
+                    <span>{{ expandedRequests.includes(request.id) ? '隐藏详情' : '查看详情' }}</span>
+                    <ChevronDown
+                      :class="[
+                        'w-4 h-4 transition-transform duration-200',
+                        expandedRequests.includes(request.id) ? 'rotate-180' : ''
+                      ]"
+                    />
+                  </button>
+                </div>
+
+                <!-- Expanded Details -->
+                <transition
+                  enter-active-class="transition-all duration-200 ease-out"
+                  enter-from-class="max-h-0 opacity-0"
+                  enter-to-class="max-h-[500px] opacity-100"
+                  leave-active-class="transition-all duration-200 ease-in"
+                  leave-from-class="max-h-[500px] opacity-100"
+                  leave-to-class="max-h-0 opacity-0"
                 >
-                  <!-- Tips -->
-                  <div class="mb-4 glass-strong rounded-lg p-4 border border-accent-gold/20">
-                    <h4 class="text-accent-gold text-sm font-display mb-2">💡 提示</h4>
-                    <p class="text-text-secondary text-sm">{{ request.tips }}</p>
-                    <p class="text-text-secondary text-sm mt-2">{{ request.tipsCn }}</p>
-                  </div>
+                  <div
+                    v-if="expandedRequests.includes(request.id)"
+                    class="border-t border-white/5 overflow-hidden"
+                  >
+                    <div class="p-5 space-y-4">
+                      <!-- Tips -->
+                      <div class="p-4 bg-accent-gold/5 rounded-xl border border-accent-gold/20">
+                        <h4 class="text-accent-gold text-sm font-display mb-2 flex items-center gap-2">
+                          <Lightbulb class="w-4 h-4" />
+                          提示
+                        </h4>
+                        <p class="text-text-secondary text-sm">{{ request.tips }}</p>
+                        <p class="text-text-muted text-sm mt-2">{{ request.tipsCn }}</p>
+                      </div>
 
-                  <!-- Note Location -->
-                  <div class="mb-4 glass rounded-lg p-4 border border-accent-gold/20">
-                    <h4 class="text-accent-gold text-sm font-display mb-2">📜 请求便条位置</h4>
-                    <p class="text-text-secondary text-sm">{{ request.noteLocation }}</p>
-                    <p class="text-text-secondary text-sm mt-2">{{ request.noteLocationCn }}</p>
-                  </div>
+                      <!-- Note Location -->
+                      <div class="p-4 bg-bg-primary rounded-xl border border-white/5">
+                        <h4 class="text-text-secondary text-sm font-display mb-2 flex items-center gap-2">
+                          <FileText class="w-4 h-4" />
+                          请求便条位置
+                        </h4>
+                        <p class="text-text-secondary text-sm">{{ request.noteLocation }}</p>
+                        <p class="text-text-muted text-sm mt-1">{{ request.noteLocationCn }}</p>
+                      </div>
 
-                  <!-- Related Requests -->
-                  <div v-if="getRelatedRequests(request.id).length > 0">
-                    <h4 class="text-accent-gold text-sm font-display mb-2">🔗 相关任务</h4>
-                    <div class="flex flex-wrap gap-2">
-                      <button
-                        v-for="related in getRelatedRequests(request.id)"
-                        :key="related.id"
-                        @click="filterByRelated(related.id)"
-                        :class="[
-                          'px-3 py-1 rounded text-sm font-body transition-all duration-200 border',
-                          'bg-accent-gold/10 border-accent-gold/30 text-accent-gold hover:border-accent-gold/70'
-                        ]"
-                      >
-                        {{ related.name }}
-                      </button>
+                      <!-- Related Requests -->
+                      <div v-if="getRelatedRequests(request.id).length > 0">
+                        <h4 class="text-accent-gold text-sm font-display mb-2 flex items-center gap-2">
+                          <Link class="w-4 h-4" />
+                          相关任务
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                          <button
+                            v-for="related in getRelatedRequests(request.id)"
+                            :key="related.id"
+                            @click="filterByRelated(related.id)"
+                            class="px-3 py-1.5 rounded-lg text-xs font-body transition-all duration-200 border bg-accent-gold/10 border-accent-gold/30 text-accent-gold hover:bg-accent-gold/20"
+                          >
+                            {{ related.name }}
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </transition>
+                </transition>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- No Results -->
-      <div v-if="filteredRequests.length === 0" class="text-center py-16">
-        <div class="text-6xl mb-4">🔍</div>
-        <h3 class="text-2xl font-display text-gold-400 mb-2">未找到匹配的任务</h3>
-        <p class="text-text-secondary">
+      <div v-if="filteredRequests.length === 0" class="text-center py-20">
+        <div class="glass-card inline-flex items-center justify-center w-24 h-24 rounded-full mb-6 animate-fade-in-up">
+          <ScrollText class="w-12 h-12 text-text-muted" />
+        </div>
+        <h3 class="text-2xl font-display text-accent-gold mb-2 animate-fade-in-up stagger-1">未找到匹配的任务</h3>
+        <p class="text-text-secondary animate-fade-in-up stagger-2">
           尝试重置筛选条件，或查看所有任务
         </p>
       </div>
@@ -230,7 +222,15 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { requests, requestCategories, getRequestsByCategory } from '../data/requests.js'
-import VirtualList from '../components/VirtualList.vue'
+import {
+  ScrollText,
+  Gem,
+  MapPin,
+  Lightbulb,
+  FileText,
+  Link,
+  ChevronDown
+} from 'lucide-vue-next'
 
 // State
 const selectedCategory = ref('all')
@@ -283,26 +283,33 @@ const toggleDetails = (id) => {
   }
 }
 
-const resetFilters = () => {
-  selectedCategory.value = 'all'
-  expandedRequests.value = []
-}
-
 const getCategoryName = (requestId) => {
   const category = requestCategories.find(cat => cat.requestIds.includes(requestId))
   return category ? category.name : '其他'
 }
 
-const getCategoryColor = (requestId) => {
-  const category = requestCategories.find(cat => cat.requestIds.includes(requestId))
-  const colors = {
-    'blue-medallions': 'bg-blue-900/30 border-blue-700/30 text-blue-400',
-    'pest-control': 'bg-yellow-900/30 border-yellow-700/30 text-yellow-400',
-    'hunting': 'bg-red-900/30 border-red-700/30 text-red-400',
-    'destruction': 'bg-purple-900/30 border-purple-700/30 text-purple-400',
-    'collection': 'bg-green-900/30 border-green-700/30 text-green-400'
+const getCategoryGradient = (categoryId) => {
+  const gradients = {
+    'all': 'from-gray-600 to-gray-700',
+    'blue-medallions': 'from-blue-600 to-blue-700',
+    'pest-control': 'from-yellow-600 to-amber-700',
+    'hunting': 'from-red-600 to-rose-700',
+    'destruction': 'from-purple-600 to-violet-700',
+    'collection': 'from-green-600 to-emerald-700'
   }
-  return colors[category?.id] || 'bg-gray-900/30 border-gray-700/30 text-gray-400'
+  return gradients[categoryId] || 'from-gray-600 to-gray-700'
+}
+
+const getCategoryBadgeStyle = (requestId) => {
+  const category = requestCategories.find(cat => cat.requestIds.includes(requestId))
+  const styles = {
+    'blue-medallions': 'bg-blue-900/30 border border-blue-700/30 text-blue-400',
+    'pest-control': 'bg-yellow-900/30 border border-yellow-700/30 text-yellow-400',
+    'hunting': 'bg-red-900/30 border border-red-700/30 text-red-400',
+    'destruction': 'bg-purple-900/30 border border-purple-700/30 text-purple-400',
+    'collection': 'bg-green-900/30 border border-green-700/30 text-green-400'
+  }
+  return styles[category?.id] || 'bg-gray-900/30 border border-gray-700/30 text-gray-400'
 }
 
 const getChapterTitle = (chapterNum) => {
@@ -364,61 +371,28 @@ const getRelatedRequests = (currentId) => {
 }
 
 const filterByRelated = (categoryId) => {
-  selectedCategory.value = categoryId
+  // Find the category that contains this request
+  const category = requestCategories.find(cat => cat.requestIds.includes(categoryId))
+  if (category) {
+    selectedCategory.value = category.id
+  }
 }
 </script>
 
 <style scoped>
-/* Use design system classes */
-.glass {
-  background: rgba(26, 26, 46, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.1);
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.glass-strong {
-  background: rgba(26, 26, 46, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.glass-card {
-  background: linear-gradient(
-    135deg,
-    rgba(26, 26, 46, 0.9) 0%,
-    rgba(15, 15, 35, 0.95) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 175, 55, 0.15);
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.3),
-    0 2px 4px -1px rgba(0, 0, 0, 0.2),
-    0 0 0 1px rgba(212, 175, 55, 0.05);
-}
-
-/* Custom scrollbar for expanded details */
-.max-h-96 {
-  overflow-y: auto;
-}
-
-.max-h-96::-webkit-scrollbar {
-  width: 6px;
-}
-
-.max-h-96::-webkit-scrollbar-track {
-  background: rgba(15, 15, 35, 0.5);
-  border-radius: 3px;
-}
-
-.max-h-96::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.6);
-  border-radius: 3px;
-}
-
-.max-h-96::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.8);
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
 }
 </style>

@@ -77,14 +77,14 @@ const getStatBar = (val) => {
       </div>
     </div>
 
-    <!-- Weapons Grid -->
+    <!-- Weapons Masonry Grid -->
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div class="masonry-grid">
         <div
           v-for="weapon in filteredWeapons"
           :key="weapon.id"
           v-memo="[weapon.id, selectedType, expandedId === weapon.id]"
-          class="group glass-card rounded-2xl overflow-hidden card-lift"
+          class="masonry-item group glass-card rounded-2xl overflow-hidden card-lift"
         >
           <div class="p-5">
             <!-- Header -->
@@ -189,6 +189,29 @@ const getStatBar = (val) => {
 </template>
 
 <style scoped>
+/* Masonry Grid Layout */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

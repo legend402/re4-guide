@@ -239,37 +239,11 @@ const getRegionColor = (regionId) => {
   color: #D4AF37;
 }
 
-/* Force transparent background on all Vue Flow node elements - MAXIMUM SPECIFICITY */
-:deep(.vue-flow__node.vue-flow__node-default),
-:deep(.vue-flow__node-default.vue-flow__node),
-:deep(.vue-flow__node),
-:deep(.vue-flow__node-default),
-:deep(.vue-flow__node > *),
-:deep(.vue-flow__node > div),
-:deep(.vue-flow__node-default > *),
-:deep(.vue-flow__node-default > div),
-:deep([class*="vue-flow__node"]) {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  border-color: transparent !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-}
-
 /* Target the specific white background element */
-:deep(.vue-flow__node-default) {
-  background: transparent !important;
-  background-color: transparent !important;
-}
-
-/* Override any inline styles */
-:deep(.vue-flow__node[style]),
-:deep(.vue-flow__node-default[style]),
-:deep(.vue-flow__node [style]),
-:deep(.vue-flow__node-default [style]) {
-  background: transparent !important;
-  background-color: transparent !important;
+.vue-flow__node-default {
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 :deep(.vue-flow__edge-path) { stroke-linecap: round; }

@@ -110,14 +110,14 @@ const categoryConfig = {
       </div>
     </div>
 
-    <!-- Treasures Grid -->
+    <!-- Treasures Masonry Grid -->
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div class="masonry-grid treasures-grid">
         <div
           v-for="treasure in filteredTreasures"
           :key="treasure.id"
           v-memo="[treasure.id, selectedChapter, selectedCategory, expandedId === treasure.id]"
-          class="group glass-card rounded-2xl overflow-hidden card-lift"
+          class="masonry-item group glass-card rounded-2xl overflow-hidden card-lift"
         >
           <div class="p-5">
             <!-- Header -->
@@ -199,6 +199,35 @@ const categoryConfig = {
 </template>
 
 <style scoped>
+/* Masonry Grid Layout */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .treasures-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .treasures-grid {
+    column-count: 4;
+  }
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

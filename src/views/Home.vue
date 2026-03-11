@@ -282,5 +282,17 @@ const features = [
         </button>
       </div>
     </section>
+
+    <!-- Copyright Footer -->
+    <footer class="bg-bg-secondary border-t border-white/5 py-6 w-full">
+      <div class="max-w-7xl mx-auto px-4 text-center overflow-hidden">
+        <p class="text-text-muted text-sm">
+          仅供学习交流使用，版权归 Capcom 所有
+        </p>
+        <p class="text-text-muted/60 text-xs mt-2">
+          Resident Evil is a trademark of Capcom Co., Ltd.
+        </p>
+      </div>
+    </footer>
   </div>
 </template>

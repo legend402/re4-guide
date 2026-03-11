@@ -6,6 +6,7 @@ export const bosses = [
     locations: ['Chapter 3 - The Lake'],
     type: 'Main Boss',
     description: 'A massive mutant salamander created by Los Iluminados using Las Plagas. This colossal lake monster dwells in the waters near the village and is encountered when Leon attempts to cross the lake to reach the church.',
+    descriptionCn: '由光明教使用普拉卡寄生虫创造的巨型突变蝾螈。这只巨大的湖怪栖息在村庄附近的水域，当里昂试图穿越湖泊前往教堂时会遭遇它。',
     phases: [
       {
         name: 'Harpoon Battle',
@@ -31,6 +32,7 @@ export const bosses = [
     locations: ['Chapter 4 - Quarry', 'Chapter 11 - Cliffside (Optional)'],
     type: 'Main Boss',
     description: 'A massive, troll-like creature created through Las Plagas experimentation. These towering behemoths possess immense strength and durability, making them one of the most physically imposing enemies in the game.',
+    descriptionCn: '通过普拉卡寄生虫实验创造的巨型类巨魔生物。这些 towering 巨兽拥有巨大的力量和耐久性，是游戏中最具威慑力的敌人之一。',
     phases: [
       {
         name: 'Combat Phase',
@@ -68,6 +70,7 @@ export const bosses = [
     locations: ['Chapter 6 - Village Chief\'s Manor'],
     type: 'Main Boss',
     description: 'The Village Chief and one of the highest-ranking members of Los Iluminados. Infected with a dominant strain Plaga, Méndez mutates into a terrifying centipede-like creature with immense speed and deadly attack patterns.',
+    descriptionCn: '村长，光明教最高级别成员之一。感染了主导型普拉卡寄生虫后，门德斯变异成一种可怕的蜈蚣状生物，拥有惊人的速度和致命的攻击模式。',
     phases: [
       {
         name: 'Human Form',
@@ -100,6 +103,7 @@ export const bosses = [
     locations: ['Chapter 10 - Depths (Underground Laboratory)'],
     type: 'Main Boss',
     description: 'One of Salazar\'s two personal bodyguards, the Verdugo is a highly evolved Plaga host with near-impenetrable armor and incredible speed. This insectoid assassin serves as the right hand of Ramon Salazar.',
+    descriptionCn: '萨拉查的两个私人保镖之一，右护法是一个高度进化的普拉卡宿主，拥有几乎无法穿透的装甲和惊人的速度。这个昆虫状刺客是拉蒙·萨拉查的右手。',
     phases: [
       {
         name: 'Pursuit Phase',
@@ -132,6 +136,7 @@ export const bosses = [
     locations: ['Chapter 12 - Throne Room'],
     type: 'Main Boss',
     description: 'The young castellan of the castle and devoted follower of Los Iluminados. After being shot by Leon, Salazar merges with a massive Plaga creature, becoming a grotesque, fast-moving monstrosity.',
+    descriptionCn: '城堡年轻的城主，光明教的忠实追随者。被里昂射中后，萨拉查与一个巨大的普拉卡生物融合，成为一个怪诞且移动迅速的怪物。',
     phases: [
       {
         name: 'Mobile Combat',
@@ -164,6 +169,7 @@ export const bosses = [
     locations: ['Chapter 14 - Ruins'],
     type: 'Main Boss',
     description: 'Former US special forces operative turned traitor, Krauser is a highly skilled combatant enhanced with a dominant strain Plaga. He serves as one of the final obstacles before reaching Ashley.',
+    descriptionCn: '前美国特种部队特工，后成为叛徒。克劳撒是一个被主导型普拉卡寄生虫强化过的高技能战斗人员。他是在抵达阿什莉之前最后的障碍之一。',
     phases: [
       {
         name: 'Human Combat',
@@ -196,6 +202,7 @@ export const bosses = [
     locations: ['Separate Ways DLC - Chapter 5'],
     type: 'DLC Boss',
     description: 'A terrifying hybrid creature also known as "It" or Pesanta. This multi-limbed monstrosity was originally cut from the main game but appears in the Separate Ways DLC, relentlessly pursuing Ada Wong throughout her campaign.',
+    descriptionCn: '一种可怕的混合生物，也被称为"它"或佩桑塔。这个多肢怪物原本从主线游戏中被删减，但在逆命殊途DLC中出现，在整个艾达战役中无情地追逐她。',
     phases: [
       {
         name: 'Pesanta Form',
@@ -228,6 +235,7 @@ export const bosses = [
     locations: ['Chapter 16 - Excavation Site'],
     type: 'Final Boss',
     description: 'The leader of Los Iluminados and the mastermind behind the entire conspiracy. Saddler wields the most powerful dominant strain Plaga, transforming into a massive arachnid-like creature for the final confrontation.',
+    descriptionCn: '光明教的领袖，整个阴谋的幕后主使。萨德勒拥有最强大的主导型普拉卡寄生虫，在最终决战中变成一个巨大的类似蜘蛛的生物。',
     phases: [
       {
         name: 'Humanoid Mutation',
@@ -265,6 +273,7 @@ export const bosses = [
     ],
     type: 'Elite Enemy',
     description: 'Animated suits of armor possessed by large Plaga parasites. These heavily armored enemies are nearly impervious to conventional attacks and can only be damaged by targeting their exposed weak points.',
+    descriptionCn: '被大型普拉卡寄生虫附身的活化盔甲。这些重甲敌人几乎对常规攻击免疫，只能通过瞄准它们暴露的弱点来造成伤害。',
     phases: [
       {
         name: 'Armored Phase',
@@ -298,6 +307,7 @@ export const bosses = [
     locations: ['Chapter 10 - Barracks'],
     type: 'Elite Enemy',
     description: 'Two chainsaw-wielding sisters encountered in the Barracks. While not technically a boss, this encounter is one of the most challenging in the game, featuring two chainsaw enemies alongside waves of Ganados.',
+    descriptionCn: '在兵营遇到的两个持电锯的姐妹。虽然严格来说不是Boss，但这个遭遇战是游戏中最具挑战性的之一，同时面对两个电锯敌人和一波波 Ganados。',
     phases: [
       {
         name: 'Multi-Wave Assault',

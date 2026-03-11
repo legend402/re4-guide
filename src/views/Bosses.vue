@@ -69,14 +69,14 @@ const difficultyStars = (level) => '★'.repeat(level) + '☆'.repeat(5 - level)
       </div>
     </div>
 
-    <!-- Bosses Grid -->
+    <!-- Bosses Masonry Grid -->
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="masonry-grid">
         <div
           v-for="boss in filteredBosses"
           :key="boss.id"
           v-memo="[boss.id, selectedType, expandedId === boss.id]"
-          class="group glass-card rounded-2xl overflow-hidden card-lift"
+          class="masonry-item group glass-card rounded-2xl overflow-hidden card-lift"
         >
           <div class="p-6">
             <!-- Header -->
@@ -121,7 +121,9 @@ const difficultyStars = (level) => '★'.repeat(level) + '☆'.repeat(5 - level)
             </div>
 
             <!-- Description -->
-            <p class="text-sm text-text-secondary mb-4 line-clamp-2">{{ boss.description }}</p>
+            <div class="mb-4">
+              <p class="text-sm text-text-secondary">{{ boss.descriptionCn || boss.description }}</p>
+            </div>
 
             <!-- Quick Stats -->
             <div class="flex flex-wrap gap-4 text-sm">
@@ -213,6 +215,23 @@ const difficultyStars = (level) => '★'.repeat(level) + '☆'.repeat(5 - level)
 </template>
 
 <style scoped>
+/* Masonry Grid Layout */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

@@ -202,15 +202,26 @@ import {
 } from 'lucide-vue-next'
 
 const route = useRoute()
-const chapterNum = parseInt(route.params.chapterNum)
-const currentChapter = computed(() => getChapterByNumber(chapterNum))
+const chapterNum = computed(() => parseInt(route.params.chapterNum))
+const currentChapter = computed(() => {
+  const num = chapterNum.value
+  if (!num || num < 1 || num > 16) return null
+  return getChapterByNumber(num)
+})
 
 const prevChapter = computed(() => {
-  return chapterNum > 1 ? chapterNum - 1 : null
+  const num = chapterNum.value
+  return num > 1 ? num - 1 : null
 })
 
 const nextChapter = computed(() => {
-  return chapterNum < 16 ? chapterNum + 1 : null
+  const num = chapterNum.value
+  if (num < 16) {
+    const nextNum = num + 1
+    const chapter = getChapterByNumber(nextNum)
+    return chapter ? nextNum : null
+  }
+  return null
 })
 
 onMounted(() => {
